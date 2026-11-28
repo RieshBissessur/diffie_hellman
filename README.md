@@ -33,7 +33,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     let bob_shared = bob.shared_secret(alice.public_key())?;
     assert_eq!(alice_shared.as_bytes(), bob_shared.as_bytes());
 
-    let ciphertext = encrypt("hello, world", &alice_shared);
+    let ciphertext = encrypt("hello, world", &alice_shared)?;
     assert_eq!(decrypt(&ciphertext, &bob_shared)?, "hello, world");
 
     Ok(())
@@ -89,10 +89,12 @@ brute-forced, so run it through Argon2, scrypt, or PBKDF2 before calling
 - `KeyPair::generate_from` derives the secret key from a SHA-256 hash of the
   input, so it is deterministic by design. Its strength is bounded by the
   entropy of that input; do not pass a bare password.
-- The string cipher is AES-256-CBC with PKCS#7 padding, provided by
-  [`magic-crypt`](https://crates.io/crates/magic-crypt). It is not authenticated
-  encryption, so ciphertexts can be modified undetected. Prefer an AEAD such as
-  AES-GCM or ChaCha20-Poly1305 for new protocols.
+- The string cipher is ChaCha20-Poly1305. The key is derived from the shared
+  secret with HKDF-SHA256, and each message uses a random nonce, so the same
+  plaintext never produces the same ciphertext. Tampered or wrongly keyed
+  ciphertexts are rejected.
+- Ciphertexts from version 0.1.x cannot be decrypted by 0.2.0 or later. See
+  [CHANGELOG.md](CHANGELOG.md).
 
 ## Development
 

@@ -10,7 +10,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     let alice_shared = alice.shared_secret(bob.public_key())?;
     let bob_shared = bob.shared_secret(alice.public_key())?;
 
-    let ciphertext = encrypt("Test.", &alice_shared);
+    let ciphertext = encrypt("Test.", &alice_shared)?;
     let plaintext = decrypt(&ciphertext, &bob_shared)?;
 
     println!("Encrypted data: {ciphertext}");

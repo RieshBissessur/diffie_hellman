@@ -18,7 +18,7 @@
 //! let bob_shared = bob.shared_secret(alice.public_key())?;
 //! assert_eq!(alice_shared.as_bytes(), bob_shared.as_bytes());
 //!
-//! let ciphertext = encrypt("hello, world", &alice_shared);
+//! let ciphertext = encrypt("hello, world", &alice_shared)?;
 //! assert_eq!(decrypt(&ciphertext, &bob_shared)?, "hello, world");
 //! # Ok(())
 //! # }
@@ -32,10 +32,11 @@
 //! man-in-the-middle attack. Authenticate peer public keys out of band or with
 //! a signature scheme when that matters.
 //!
-//! The string cipher is AES-256-CBC with PKCS#7 padding, provided by
-//! [`magic_crypt`]. It is not authenticated encryption, so ciphertexts can be
-//! modified undetected. Prefer an AEAD such as AES-GCM or ChaCha20-Poly1305 for
-//! new protocols.
+//! The string cipher is ChaCha20-Poly1305 with a key derived from the shared
+//! secret by HKDF-SHA256 and a random nonce per message. It provides
+//! authenticated encryption, so tampered or wrongly keyed ciphertexts are
+//! rejected. Keys are not rotated automatically; derive a new shared secret for
+//! each session.
 
 mod cipher;
 mod error;
