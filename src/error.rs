@@ -31,7 +31,12 @@ pub enum Error {
     #[error("could not obtain random bytes: {0}")]
     Random(#[from] getrandom::Error),
 
-    /// Decrypting the ciphertext failed.
-    #[error("decryption failed: {0}")]
-    Decrypt(#[source] magic_crypt::MagicCryptError),
+    /// The cipher could not complete an encryption or key derivation step.
+    #[error("cipher operation failed")]
+    Cipher,
+
+    /// The ciphertext is malformed, was encrypted under a different key, or has
+    /// been modified.
+    #[error("decryption failed: the ciphertext is invalid or does not match this key")]
+    Decrypt,
 }

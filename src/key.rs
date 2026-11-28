@@ -314,9 +314,7 @@ impl KeyPair {
         hasher.update(SEED_DOMAIN);
         hasher.update(input.as_ref());
 
-        let digest = Zeroizing::new(hasher.finalize());
-        let mut secret = Zeroizing::new([0_u8; KEY_LENGTH]);
-        secret.copy_from_slice(digest.as_slice());
+        let secret = Zeroizing::new(<[u8; KEY_LENGTH]>::from(hasher.finalize()));
 
         Self::from_secret_key(SecretKey::from_bytes(*secret))
     }
