@@ -2,6 +2,7 @@
 
 [![Crates.io](https://img.shields.io/crates/v/diffie-hellman-encryption.svg)](https://crates.io/crates/diffie-hellman-encryption)
 [![Documentation](https://docs.rs/diffie-hellman-encryption/badge.svg)](https://docs.rs/diffie-hellman-encryption)
+[![CI](https://github.com/RieshBissessur/diffie_hellman/actions/workflows/ci.yml/badge.svg)](https://github.com/RieshBissessur/diffie_hellman/actions/workflows/ci.yml)
 
 X25519 Diffie-Hellman key agreement with shared-key string encryption.
 
@@ -104,6 +105,12 @@ make test         # unit, integration, and doc tests
 The pre-commit hook runs `cargo fmt`, `cargo clippy --fix`, the clippy gate,
 and `cargo test`. The same checks run in GitHub Actions on every push and pull
 request. Bypass the hook with `git commit --no-verify`.
+
+## Contributing
+
+Contributions are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md) for setup,
+checks, and commit conventions. Release history is in
+[CHANGELOG.md](CHANGELOG.md).
 
 ## License
 

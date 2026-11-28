@@ -1,2 +1,10 @@
 /target
 Cargo.lock
+
+# macOS
+.DS_Store
+
+# Editors
+.idea/
+.vscode/
+.zed/
