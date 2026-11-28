@@ -2,21 +2,53 @@ name: Publish
 
 on:
   push:
-    tags: ["v*"]
+    branches: [main]
+  workflow_dispatch:
 
 permissions:
   id-token: write
-  contents: read
+  contents: write
 
 jobs:
   publish:
-    name: Publish to crates.io
+    name: Publish new version
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
+
+      - name: Read version from Cargo.toml
+        id: version
+        run: |
+          version=$(grep -m1 '^version' Cargo.toml | cut -d'"' -f2)
+          echo "tag=v$version" >> "$GITHUB_OUTPUT"
+
+      - name: Skip if this version is already tagged
+        id: exists
+        run: |
+          if git ls-remote --exit-code --tags origin "refs/tags/${{ steps.version.outputs.tag }}" >/dev/null 2>&1; then
+            echo "already tagged ${{ steps.version.outputs.tag }}; nothing to publish"
+            echo "skip=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "skip=false" >> "$GITHUB_OUTPUT"
+          fi
+
       - uses: dtolnay/rust-toolchain@stable
+        if: steps.exists.outputs.skip == 'false'
+
       - uses: rust-lang/crates-io-auth-action@v1
         id: auth
-      - run: cargo publish
+        if: steps.exists.outputs.skip == 'false'
+
+      - name: Publish to crates.io
+        if: steps.exists.outputs.skip == 'false'
+        run: cargo publish
         env:
           CARGO_REGISTRY_TOKEN: ${{ steps.auth.outputs.token }}
+
+      - name: Tag the published version
+        if: steps.exists.outputs.skip == 'false'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git tag -a "${{ steps.version.outputs.tag }}" -m "diffie-hellman-encryption ${{ steps.version.outputs.tag }}"
+          git push origin "${{ steps.version.outputs.tag }}"
