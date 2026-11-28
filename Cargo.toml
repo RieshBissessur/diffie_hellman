@@ -1,0 +1,49 @@
+[package]
+name = "diffie-hellman-encryption"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.89"
+authors = ["Riesh Bissessur"]
+description = "X25519 Diffie-Hellman key agreement with shared-key string encryption"
+license = "MIT"
+readme = "README.md"
+repository = "https://github.com/RieshBissessur/diffie_hellman"
+documentation = "https://docs.rs/diffie-hellman-encryption"
+keywords = ["diffie-hellman", "x25519", "key-exchange", "encryption", "cryptography"]
+categories = ["cryptography"]
+exclude = [".github/", "target/"]
+
+[dependencies]
+getrandom = "0.4.3"
+hex = "0.4.3"
+magic-crypt = "6.0.0"
+sha2 = "0.11.2"
+thiserror = "2.0.21"
+x25519-dalek = { version = "3.0.0", features = ["static_secrets"] }
+zeroize = { version = "1.9.2", features = ["derive"] }
+
+[lints.rust]
+unsafe_code = "forbid"
+missing_docs = "deny"
+missing_debug_implementations = "deny"
+
+[lints.clippy]
+# Panics: recoverable failures must be returned as errors.
+unwrap_used = "deny"
+expect_used = "deny"
+panic = "deny"
+todo = "deny"
+unimplemented = "deny"
+unreachable = "deny"
+unwrap_in_result = "deny"
+panic_in_result_fn = "deny"
+# Indexing and slicing can panic on bad input; use get() instead.
+indexing_slicing = "deny"
+string_slice = "deny"
+# Debug leftovers.
+dbg_macro = "deny"
+print_stdout = "deny"
+print_stderr = "deny"
+# Public API must document its failure modes.
+missing_errors_doc = "deny"
+missing_panics_doc = "deny"
