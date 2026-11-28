@@ -7,6 +7,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- Pull request template covering summary, change type, testing, and the
+  project checklist.
+
+### Changed
+
+- The Publish workflow now runs on pushes to `main`. When the version in
+  `Cargo.toml` has no matching tag, it publishes to crates.io and then creates
+  and pushes that tag. It replaces the `v*` tag trigger.
+
 ## [0.1.1] - 2026-11-28
 
 ### Added
